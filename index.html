@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1826">
+  <meta name="description" content="Тебе письмо — персональная открытка">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Тебе письмо</title>
+
+  <!-- SDK Telegram Mini Apps. Внутри Telegram даёт доступ к теме, вибрации, кнопкам.
+       В обычном браузере этот скрипт просто загружается и ничему не мешает. -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Локальные шрифты: Caveat (рукописный) и Manrope (интерфейс) -->
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- ========== СЦЕНА 1: КОНВЕРТ ========== -->
+    <section class="scene scene--envelope is-active" id="envelopeScene" aria-label="Конверт">
+      <button class="envelope" id="envelope" type="button" aria-label="Открыть письмо">
+        <span class="envelope__body" aria-hidden="true"></span>
+
+        <span class="envelope__letter" aria-hidden="true">
+          <span class="envelope__letter-lines"></span>
+        </span>
+
+        <span class="envelope__front" aria-hidden="true"></span>
+        <span class="envelope__flap" aria-hidden="true"></span>
+
+        <span class="envelope__to" id="envelopeTo"></span>
+
+        <span class="envelope__seal" id="envelopeSeal" aria-hidden="true">
+          <span class="seal-half seal-half--left"><span class="seal-letter">А</span></span>
+          <span class="seal-half seal-half--right"><span class="seal-letter">А</span></span>
+        </span>
+      </button>
+
+      <p class="hint" id="hintText">нажми, чтобы открыть</p>
+    </section>
+
+    <!-- ========== СЦЕНА 2: ПИСЬМО ========== -->
+    <section class="scene scene--letter" id="letterScene" aria-label="Письмо" aria-hidden="true">
+      <article class="sheet" id="sheet">
+        <div class="sheet__content" id="sheetContent"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Всплывающее уведомление (например, «ссылка скопирована») -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Сначала настройки, потом логика -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
