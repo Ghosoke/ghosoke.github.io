@@ -153,6 +153,7 @@
     divider.setAttribute('aria-hidden', 'true');
     divider.textContent = '♥\uFE0E';
 
+    /*
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn-share';
@@ -164,8 +165,9 @@
     btnText.textContent = labels.share;
     button.appendChild(btnText);
     button.addEventListener('click', shareCard);
+    */
 
-    final.append(sign, divider, button);
+    final.append(sign, divider);
     els.sheetContent.appendChild(final);
     items.push({ el: final, type: 'final', delay: 1300 });
   }
